@@ -1,0 +1,209 @@
+{
+  "name": "uk-oil",
+  "title": "UK Oil Production, Imports and Exports since 1970",
+  "description": "UK oil production rose from almost nothing in 1970 to a peak of 137 million tonnes in 1999, as the North Sea came on stream, and was 31 million tonnes in 2025, under a quarter of the peak. The UK was a net exporter of oil for 25 years, from 1981 to 2005, and has been a net importer since. Production, imports, exports, refining and inland deliveries of crude oil and petroleum products each year since 1970, from the Digest of UK Energy Statistics (DUKES table 3.1.1). Updated annually.",
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "title": "Open Government Licence v3.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Department for Energy Security and Net Zero, Digest of UK Energy Statistics (DUKES), table 3.1.1: crude oil and petroleum products, production, imports and exports, 1970 to 2025",
+      "path": "https://www.gov.uk/government/statistics/petroleum-chapter-3-digest-of-united-kingdom-energy-statistics-dukes"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "uk-oil",
+      "path": "data/uk-oil.csv",
+      "title": "UK crude oil and petroleum products balance, thousand tonnes per year, 1970-2025",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "crude_oil_imports",
+            "type": "number",
+            "description": "Imports of crude oil (including natural gas liquids and feedstocks). Thousand tonnes."
+          },
+          {
+            "name": "production",
+            "type": "number",
+            "description": "Total indigenous production of crude oil, natural gas liquids and feedstocks (North Sea and onshore). Thousand tonnes."
+          },
+          {
+            "name": "production_landward",
+            "type": "number",
+            "description": "Production from onshore (landward) fields. Thousand tonnes."
+          },
+          {
+            "name": "production_feedstocks",
+            "type": "number",
+            "description": "Feedstocks produced in the UK, including backflows from petrochemical plants. Thousand tonnes."
+          },
+          {
+            "name": "crude_oil_exports",
+            "type": "number",
+            "description": "Exports of crude oil. Thousand tonnes."
+          },
+          {
+            "name": "refinery_throughput",
+            "type": "number",
+            "description": "Crude oil and feedstocks processed by UK refineries. Thousand tonnes."
+          },
+          {
+            "name": "refinery_output",
+            "type": "number",
+            "description": "Petroleum products produced by UK refineries. Thousand tonnes."
+          },
+          {
+            "name": "oil_products_exports",
+            "type": "number",
+            "description": "Exports of petroleum products (petrol, diesel, jet fuel and others). Thousand tonnes."
+          },
+          {
+            "name": "oil_products_imports",
+            "type": "number",
+            "description": "Imports of petroleum products. Thousand tonnes."
+          },
+          {
+            "name": "inland_deliveries",
+            "type": "number",
+            "description": "Deliveries of petroleum products for use in the UK (a measure of demand; excludes products used as fuel by refineries). Thousand tonnes."
+          },
+          {
+            "name": "crude_oil_net_exports",
+            "type": "number",
+            "description": "Crude oil exports minus imports; negative means the UK imports more than it exports. Thousand tonnes."
+          },
+          {
+            "name": "oil_products_net_exports",
+            "type": "number",
+            "description": "Oil product exports minus imports; negative means net imports. Thousand tonnes."
+          },
+          {
+            "name": "total_net_exports",
+            "type": "number",
+            "description": "Net exports of crude oil and products together; negative means net imports. Thousand tonnes."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "production",
+      "title": "UK oil production peaked at 137 million tonnes in 1999 and is now under a quarter of that",
+      "description": "UK indigenous production of crude oil, natural gas liquids and feedstocks, and inland deliveries of petroleum products (UK demand), million tonnes a year, 1970-2025 (DESNZ, DUKES 3.1.1).",
+      "resources": [
+        "uk-oil"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "fold": [
+              "production",
+              "inland_deliveries"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.v)/1000",
+            "as": "mt"
+          },
+          {
+            "calculate": "datum.k == 'production' ? 'Production' : 'Inland deliveries (UK demand)'",
+            "as": "Series"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1970,
+                2025
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 11
+            }
+          },
+          "y": {
+            "field": "mt",
+            "type": "quantitative",
+            "axis": {
+              "title": "Million tonnes"
+            }
+          },
+          "color": {
+            "field": "Series",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Production",
+                "Inland deliveries (UK demand)"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Series"
+            },
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "mt",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Million tonnes"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
