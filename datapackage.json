@@ -56,7 +56,7 @@
           {
             "name": "production_feedstocks",
             "type": "number",
-            "description": "Feedstocks produced in the UK, including backflows from petrochemical plants. Thousand tonnes."
+            "description": "Feedstocks produced in the UK, including backflows from petrochemical plants from 2013. Thousand tonnes."
           },
           {
             "name": "crude_oil_exports",

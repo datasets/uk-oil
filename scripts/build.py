@@ -2,7 +2,7 @@
 Department for Energy Security and Net Zero's Digest of UK Energy Statistics (DUKES), table 3.1.1.
 
 The table's download address changes with each edition, so the build looks it up on the GOV.UK content API page
-for DUKES chapter 3 (petroleum) and takes the attachment whose title contains "DUKES 3.1.1".
+for DUKES chapter 3 (petroleum) and takes the attachment whose title contains "(DUKES 3.1.1)".
 Thousand tonnes. Writes data/uk-oil.csv. Needs openpyxl. Run: python3 scripts/build.py
 """
 import csv
@@ -26,13 +26,21 @@ COLS = [  # (output column, start of the source header)
 ]
 
 
+def num(v):
+    """Keep the source's two decimal places, without trailing zeros."""
+    if not isinstance(v, (int, float)):
+        return ""
+    t = f"{round(v, 2):.2f}".rstrip("0").rstrip(".")
+    return "0" if t == "-0" else t
+
+
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=120).read()
 
 
 def main():
     page = json.loads(get(PAGE))
-    url = next(a["url"] for a in page["details"]["attachments"] if "DUKES 3.1.1" in a.get("title", ""))
+    url = next(a["url"] for a in page["details"]["attachments"] if "(DUKES 3.1.1)" in a.get("title", ""))
     wb = openpyxl.load_workbook(io.BytesIO(get(url)), read_only=True, data_only=True)
     rows = list(wb["3.1.1"].iter_rows(values_only=True))
     hi = next(i for i, r in enumerate(rows) if r and r[0] == "Year")
@@ -46,7 +54,7 @@ def main():
     for r in rows[hi + 1:]:
         if r[0] is None or not str(r[0])[:4].isdigit():
             continue
-        out.append([int(str(r[0])[:4]), *(f"{r[i]:g}" if isinstance(r[i], (int, float)) else "" for i in idx)])
+        out.append([int(str(r[0])[:4]), *(num(r[i]) for i in idx)])
     years = [x[0] for x in out]
     assert years[0] == 1970 and years == list(range(1970, years[-1] + 1)), years[:3]
     with open(ROOT / "data" / "uk-oil.csv", "w", newline="") as f:

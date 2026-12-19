@@ -10,7 +10,7 @@ UK oil production rose from almost nothing in 1970 to a peak of 137 million tonn
 
 - `data/uk-oil.csv`: one row per year, 1970 to 2025, in thousand tonnes: crude oil imports and exports, indigenous production (total, onshore and feedstocks), refinery throughput and output, petroleum product imports and exports, inland deliveries, and net exports of crude, products and both together (negative values mean net imports).
 
-Crude oil here includes natural gas liquids and refinery feedstocks, as in DUKES. Inland deliveries measure UK demand for petroleum products, excluding fuel used by refineries themselves. DUKES revises recent years with each edition.
+Crude oil here includes natural gas liquids and refinery feedstocks, as in DUKES. Inland deliveries measure UK demand for petroleum products, excluding fuel used by refineries themselves. DUKES revises recent years with each edition. In two years the published crude oil net exports differ from exports minus imports (by 10,000 thousand tonnes in 1976 and 270 in 1984); the figures are as published.
 
 ## Source and licence
 
