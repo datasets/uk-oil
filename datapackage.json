@@ -25,7 +25,7 @@
     {
       "name": "uk-oil",
       "path": "data/uk-oil.csv",
-      "title": "UK crude oil and petroleum products balance, thousand tonnes per year, 1970-2025",
+      "title": "UK crude oil and petroleum products balance, thousand tonnes per year since 1970",
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "schema": {
@@ -111,7 +111,7 @@
     {
       "name": "production",
       "title": "UK oil production peaked at 137 million tonnes in 1999 and is now under a quarter of that",
-      "description": "UK indigenous production of crude oil, natural gas liquids and feedstocks, and inland deliveries of petroleum products (UK demand), million tonnes a year, 1970-2025 (DESNZ, DUKES 3.1.1).",
+      "description": "UK indigenous production of crude oil, natural gas liquids and feedstocks, and inland deliveries of petroleum products (UK demand), million tonnes a year since 1970 (DESNZ, DUKES 3.1.1).",
       "resources": [
         "uk-oil"
       ],
